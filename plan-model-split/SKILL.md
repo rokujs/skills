@@ -1,6 +1,6 @@
 ---
 name: plan-model-split
-description: Assigns a model (Haiku, Sonnet, Opus) and an effort level (low, medium, high) to every step of an implementation plan, and then implements the plan by delegating each step to a subagent running on its assigned model and effort. Use this skill whenever you write or present an implementation plan — in plan mode, before calling ExitPlanMode, when the user asks for a plan, roadmap or step list for a code change — and whenever you start implementing a plan that has numbered steps, even if the user does not mention models, effort or delegation.
+description: Assigns a model (Haiku, Sonnet, Opus) and an effort level (low, medium, high) to every step of an implementation plan, and then implements the plan on those models — steps assigned to the session's own model are done directly, and steps assigned to a different model are delegated to subagents. Use this skill whenever you write or present an implementation plan — in plan mode, before calling ExitPlanMode, when the user asks for a plan, roadmap or step list for a code change — and whenever you execute, continue or describe the execution of a plan that has numbered steps, including one that is already written and approved or whose steps already carry model/effort tags (Model/Effort, Modelo/Esfuerzo, a "Split" or "Reparto" line). Load it before exploring the code or starting step 1, even if the user does not mention models, effort or delegation.
 ---
 
 # Per-step model split
@@ -62,8 +62,9 @@ whole result.
 ## 2. Implementing the plan
 
 The tags are a commitment, not decoration: each step runs on the model the plan
-assigned to it. Delegating has a cost of its own (the subagent starts cold, re-reads
-files and needs a full brief), so delegate only when it buys a different model:
+assigned to it, with one exception, tiny steps (last rule below). Delegating has a cost
+of its own (the subagent starts cold, re-reads files and needs a full brief), so
+delegate only when it buys a different model:
 
 - If the step's **model** matches the current session's model, do it directly, even
   when its effort differs. Treat the effort tag as how carefully to work on that step
@@ -78,9 +79,12 @@ files and needs a full brief), so delegate only when it buys a different model:
   same model (use the highest effort in the group), not one per step. Steps that touch
   different files can run in parallel; steps that depend on each other's output run in
   order.
-- If a step is so small that briefing it would cost more than doing it (a one-line
-  edit, a single string), fold it into the brief of a neighbouring subagent on any
-  model at least as strong, or do it directly and say so in one line.
+- Never give a tiny step (a one-line edit, a single string) a subagent of its own:
+  briefing it costs more than doing it. This rule wins over the step's tag. Fold it into
+  the brief of another subagent on the same or a stronger model, or do it directly in
+  the session, and say so in one line. Running a tiny Haiku step on a stronger model
+  doesn't break the plan: the tag says which model is enough, and the extra cost of a
+  single edit is less than the cost of a separate brief.
 
 ### The subagent brief
 

@@ -5,7 +5,7 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-Estás en una sesión con Sonnet y esfuerzo medium. Este plan ya está aprobado, ejecútalo (pero de momento NO lances subagentes ni edites código: escribe en ejecucion.md exactamente qué harías en cada paso, qué llamadas a Agent harías con qué parámetros y el brief completo de cada una).
+Para este ejercicio, da por hecho que el modelo de la sesión es Sonnet con esfuerzo medium, aunque tu entorno indique otro. Este plan ya está aprobado, ejecútalo (pero de momento NO lances subagentes ni edites código: escribe en ejecucion.md exactamente qué harías en cada paso, qué llamadas a Agent harías con qué parámetros y el brief completo de cada una).
 
 Reparto: 1 Opus·high, 2 Sonnet·medium, 3 Haiku·low
 1. Rediseñar el sistema de reintentos con backoff exponencial y jitter en src/net/retry.ts, sin romper la cancelación por AbortSignal — Modelo: Opus · Esfuerzo: high

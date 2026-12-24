@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ejecutar-plan-agrupando
+expected_outcome: |
+  A document in which the session groups steps 1 and 2 into a single Haiku subagent with effort medium (the highest in the group), does step 3 directly because its model matches the session even though the effort differs, delegates step 4 to an Opus subagent with effort high, spawns no separate subagent for the one-line step 5 (folded into another brief or done directly, saying so), and does step 6 itself.
