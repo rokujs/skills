@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Personal Claude Code skills. Each top-level folder is one skill (`<name>/SKILL.md`, with optional `<name>/evals/`). It is all Markdown and YAML: there is no build, lint or unit-test step.
+Personal Claude Code skills. Each top-level folder is one skill (`<name>/SKILL.md`, with optional `<name>/evals/` and `<name>/scripts/`). It is all Markdown and YAML, except for the PowerShell script in `mutacion/scripts/`: there is no build, lint or unit-test step.
+
+`mutar.ps1` has to stay in UTF-8 with BOM; without it, Windows PowerShell 5.1 misreads its accented text.
 
 ## Source vs. installed copy
 
