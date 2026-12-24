@@ -77,8 +77,8 @@ delegate only when it buys a different model:
   wrong model.
 - Batch to keep the overhead down: one subagent per group of consecutive steps on the
   same model (use the highest effort in the group), not one per step. Steps that touch
-  different files can run in parallel; steps that depend on each other's output run in
-  order.
+  different files and don't need each other's output can run in parallel; the rest run
+  in order. While a subagent is working, don't edit its files from the session.
 - Never give a tiny step (a one-line edit, a single string) a subagent of its own:
   briefing it costs more than doing it. This rule wins over the step's tag. Fold it into
   the brief of another subagent on the same or a stronger model, or do it directly in
@@ -98,13 +98,22 @@ The subagent starts with no context, so the brief must stand on its own:
   testability patterns, anything the project says to read before changing a feature;
 - what not to do: don't commit, don't push, and don't run session-teardown or cleanup
   scripts (anything that stops daemons, disconnects devices, etc.). Those belong to the
-  session.
+  session;
+- when to stop: if the code doesn't match what the step describes, or the step turns out
+  to need a decision the plan didn't make, it stops and reports back instead of
+  improvising. The model was chosen for the step as written, not for a harder one.
 
 ### Afterwards
 
 Review every subagent's diff yourself, then run the project's build/test command (as
 given in CLAUDE.md) as the final verification step. A subagent's report is not proof —
 the diff and the build are.
+
+If a diff is wrong or incomplete, send the correction to the same subagent with
+SendMessage, since it already has the context; a new one would start cold. If it fails
+again, or it stopped because the step was harder than planned, the tag was too low: move
+the step up to the next model (Haiku → Sonnet → Opus) and say so in one line. If it was
+already on Opus, tell the user what is blocking it.
 
 If delegating a step isn't practical (the Agent tool isn't available, the step is too
 entangled with the current context to brief, etc.), say so before starting that step
